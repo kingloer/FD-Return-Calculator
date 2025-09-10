@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>FD Return Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 400px;
+            margin: auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        h2 {
+            text-align: center;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            font-size: 16px;
+        }
+        .result {
+            background-color: #fff;
+            border-radius: 5px;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>FD Return Calculator</h2>
+
+    <input type="number" id="principal" placeholder="Enter principal amount" step="any" />
+    <input type="number" id="rate" placeholder="Enter annual ROI (%)" step="any" />
+    <input type="number" id="years" placeholder="Enter number of years" />
+    
+    <select id="interestType">
+        <option value="simple">Simple Interest</option>
+        <option value="compound">Compound Interest</option>
+    </select>
+
+    <button onclick="calculateFD()">Calculate Return</button>
+
+    <div class="result" id="result"></div>
+
+    <script>
+        function calculateFD() {
+            const P = parseFloat(document.getElementById('principal').value);
+            const rate = parseFloat(document.getElementById('rate').value) / 100;
+            const years = parseInt(document.getElementById('years').value);
+            const type = document.getElementById('interestType').value;
+
+            if (isNaN(P) || isNaN(rate) || isNaN(years) || years <= 0) {
+                document.getElementById('result').textContent = "Please enter valid numbers.";
+                return;
+            }
+
+            let amount = 0;
+            if (type === "simple") {
+                amount = P * (1 + rate * years);
+            } else {
+                amount = P * Math.pow((1 + rate), years);
+            }
+
+            document.getElementById('result').textContent = `Final Amount = ₹${amount.toLocaleString(undefined, {maximumFractionDigits:2})}`;
+        }
+    </script>
+
+</body>
+</html>
